@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>KACA FILM PRO</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d2e;--panel2:#18263a;--text:#f3f6fb;--muted:#9aabc1;--line:#2b3b52;--accent:#37c7a0;--accent2:#1c9c7a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101b2d,#080d16 65%);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:720px;margin:auto;padding:20px 15px 42px}.top{padding:12px 2px 20px}.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:2px}.top h1{font-size:27px;margin:7px 0 5px}.top p{color:var(--muted);margin:0;line-height:1.5}
+.card{background:rgba(18,29,46,.96);border:1px solid var(--line);border-radius:18px;padding:17px;margin:13px 0;box-shadow:0 12px 32px #0003}
+h2{font-size:16px;margin:0 0 15px}.field{margin:12px 0}.field label{display:block;color:#b9c7d9;font-size:13px;margin-bottom:7px}
+input,select{width:100%;background:#0c1625;border:1px solid #354760;color:var(--text);border-radius:11px;padding:13px 12px;font-size:16px;outline:none}
+input:focus,select:focus{border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.price{background:linear-gradient(135deg,#123d39,#102a31);border:1px solid #247d6b;border-radius:15px;padding:16px;margin-top:15px}
+.price small{color:#a7d9cd}.amount{font-size:29px;font-weight:800;margin:5px 0;color:#fff}.status{font-size:12px;color:#b7d7cf}
+button{border:0;border-radius:12px;padding:14px 15px;font-weight:750;font-size:15px;cursor:pointer;width:100%;margin-top:10px}
+.primary{background:var(--accent);color:#06251d}.secondary{background:#24354c;color:#f1f5fb}.whatsapp{background:#168b62;color:white}
+.note{font-size:12px;color:var(--muted);line-height:1.55}.hidden{display:none}
+.quote{white-space:pre-wrap;background:#0b1523;border:1px dashed #3a526d;border-radius:12px;padding:14px;line-height:1.6;font-size:14px;margin-top:12px}
+.footer{text-align:center;color:#6f829a;font-size:11px;padding:18px}
+@media(max-width:430px){.grid{grid-template-columns:1fr}.top h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="eyebrow">SOLUSI HARGA KACA FILM</div>
+ <h1>KACA FILM PRO</h1>
+ <p>Kalkulator harga pemasangan kaca film kendaraan.</p>
+</header>
+
+<section class="card">
+ <h2>1. Data Kendaraan</h2>
+ <div class="field"><label for="car">Merek dan tipe mobil</label><select id="car"><option value="">Pilih mobil</option><option value="Toyota Agya">Toyota Agya</option><option value="Toyota Alphard">Toyota Alphard</option><option value="Toyota Avanza / Veloz">Toyota Avanza / Veloz</option><option value="Toyota Calya">Toyota Calya</option><option value="Toyota Camry">Toyota Camry</option><option value="Toyota Corolla Cross">Toyota Corolla Cross</option><option value="Toyota Fortuner">Toyota Fortuner</option><option value="Toyota Hilux">Toyota Hilux</option><option value="Toyota Hilux Rangga">Toyota Hilux Rangga</option><option value="Toyota Innova">Toyota Innova</option><option value="Toyota Raize">Toyota Raize</option><option value="Toyota Rush">Toyota Rush</option><option value="Toyota Vellfire">Toyota Vellfire</option><option value="Toyota Vios">Toyota Vios</option><option value="Toyota Yaris">Toyota Yaris</option><option value="Daihatsu Xenia">Daihatsu Xenia</option><option value="Honda Accord">Honda Accord</option><option value="Honda BR-V">Honda BR-V</option><option value="Honda Brio">Honda Brio</option><option value="Honda City">Honda City</option><option value="Honda Civic">Honda Civic</option><option value="Honda CR-V">Honda CR-V</option><option value="Honda HR-V">Honda HR-V</option><option value="Honda Jazz">Honda Jazz</option><option value="Honda Mobilio">Honda Mobilio</option><option value="Honda WR-V">Honda WR-V</option><option value="Mitsubishi Pajero Sport">Mitsubishi Pajero Sport</option><option value="Mitsubishi Triton">Mitsubishi Triton</option><option value="Mitsubishi Xforce">Mitsubishi Xforce</option><option value="Mitsubishi Xpander">Mitsubishi Xpander</option><option value="Suzuki Baleno">Suzuki Baleno</option><option value="Suzuki Ertiga">Suzuki Ertiga</option><option value="Suzuki Jimny">Suzuki Jimny</option><option value="Suzuki XL7">Suzuki XL7</option></select></div>
+ <div class="grid">
+  <div class="field"><label for="year">Tahun kendaraan</label><input id="year" type="number" inputmode="numeric" min="1980" max="2026" placeholder="Contoh: 2022"></div>
+  <div class="field"><label for="variant">Tipe / konfigurasi</label><select id="variant"><option value="">Pilih jika tersedia</option></select></div>
+ </div>
+ <div class="field"><label for="package">Paket pemasangan</label><select id="package"><option>Full Mobil</option></select></div>
+</section>
+
+<section class="card">
+ <h2>2. Produk Kaca Film</h2>
+ <div class="grid">
+  <div class="field"><label>Merek</label><input value="Solar Gard" disabled></div>
+  <div class="field"><label>Seri</label><input value="Premium" disabled></div>
+ </div>
+ <div class="price">
+  <small>HARGA PEMASANGAN</small>
+  <div class="amount" id="price">Pilih kendaraan</div>
+  <div class="status" id="priceStatus">Harga akan dicocokkan dengan daftar harga.</div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>3. Penawaran Pelanggan</h2>
+ <div class="field"><label for="customer">Nama pelanggan</label><input id="customer" placeholder="Nama pelanggan"></div>
+ <div class="field"><label for="phone">Nomor WhatsApp pelanggan (opsional)</label><input id="phone" type="tel" inputmode="tel" placeholder="08xxxxxxxxxx"></div>
+ <button class="primary" id="makeQuote">Buat penawaran</button>
+ <div id="quoteArea" class="hidden">
+  <div class="quote" id="quoteText"></div>
+  <button class="whatsapp" id="sendWA">Bagikan melalui WhatsApp</button>
+  <button class="secondary" id="copyQuote">Salin penawaran</button>
+ </div>
+</section>
+
+<section class="card">
+ <h2>Catatan</h2>
+ <p class="note">Aplikasi versi awal ini berjalan di perangkat dan tidak mengirim data ke server. Harga yang tampil adalah daftar harga awal yang Anda berikan untuk Solar Gard Premium paket Full Mobil. Harga untuk tahun atau tipe yang belum ditentukan akan mengikuti aturan sementara yang tersedia. Periksa kembali sebelum mengirim penawaran.</p>
+</section>
+<div class="footer">KACA FILM PRO · Versi 1.0 · Data harga tersimpan di dalam file aplikasi</div>
+</div>
+<script>
+const rules = [
+ {car:"Toyota Avanza / Veloz",price:3500000,years:"2015–2026",min:2015,max:2026},
+ {car:"Toyota Innova",price:3800000,years:"2004–2026",min:2004,max:2026,variants:["Innova lama","Innova Reborn","Innova Zenix"]},
+ {car:"Toyota Fortuner",price:3800000,years:"Semua tahun",variants:["Semua tipe"]},
+ {car:"Mitsubishi Xpander",price:3800000,years:"Semua tahun",variants:["Semua tipe"]},
+ {car:"Mitsubishi Pajero Sport",price:3800000,years:"Semua tahun",variants:["Semua tipe"]},
+ {car:"Honda HR-V",price:3800000,years:"2014–2021",min:2014,max:2021,variants:["Generasi 2014–2021"]},
+ {car:"Honda HR-V",price:3500000,years:"2022 ke atas",min:2022,max:2026,variants:["Generasi 2022 ke atas"]},
+ {car:"Honda Brio",price:3300000,years:"Semua tahun",variants:["Semua tipe"]},
+ {car:"Daihatsu Xenia",price:3500000,years:"Semua tahun",variants:["Semua tipe"]},
+ {car:"Honda CR-V",price:3800000,years:"Semua tahun",variants:["Semua tipe"]},
+ {car:"Suzuki Ertiga",price:3800000,years:"Semua tahun",variants:["Semua tipe"]},
+ {car:"Toyota Rush",price:3800000,years:"Semua tahun",variants:["Semua tipe"]},
+ {car:"Toyota Raize",price:3300000,years:"Semua tahun",variants:["Semua tipe"]},
+ {car:"Toyota Yaris",price:3300000,years:"Semua tahun",variants:["Semua tipe"]},
+ {car:"Toyota Agya",price:3300000,years:"Semua tahun",variants:["Semua tipe"]},
+ {car:"Toyota Calya",price:3500000,years:"Semua tahun",variants:["Semua tipe"]},
+ {car:"Honda Mobilio",price:3500000,years:"Semua tahun",variants:["Semua tipe"]},
+ {car:"Honda City",price:3800000,years:"Semua tahun",variants:["Semua tipe"]},
+ {car:"Honda BR-V",price:3800000,years:"Semua tahun",variants:["Semua tipe"]},
+ {car:"Honda Civic",price:3800000,years:"Semua tahun",variants:["Semua tipe"]},
+ {car:"Suzuki XL7",price:3800000,years:"Semua tahun",variants:["Semua tipe"]},
+ {car:"Suzuki Baleno",price:3500000,years:"Semua tahun",variants:["Semua tipe"]},
+ {car:"Suzuki Jimny",price:3300000,years:"Semua tahun",variants:["3 pintu"]},
+ {car:"Suzuki Jimny",price:3500000,years:"Semua tahun",variants:["5 pintu"]},
+ {car:"Mitsubishi Xforce",price:3500000,years:"Semua tahun",variants:["Semua tipe"]},
+ {car:"Mitsubishi Triton",price:3500000,years:"Semua tahun",variants:["Double Cabin"]},
+ {car:"Mitsubishi Triton",price:3300000,years:"Semua tahun",variants:["Single Cabin"]},
+ {car:"Toyota Hilux",price:3500000,years:"Semua tahun",variants:["Double Cabin"]},
+ {car:"Toyota Hilux",price:3300000,years:"Semua tahun",variants:["Single Cabin"]},
+ {car:"Toyota Corolla Cross",price:3500000,years:"Semua tahun",variants:["Semua tipe"]},
+ {car:"Toyota Vios",price:3500000,years:"Semua tahun",variants:["Semua tipe"]},
+ {car:"Toyota Camry",price:3800000,years:"Semua tahun",variants:["Semua tipe"]},
+ {car:"Toyota Alphard",price:5000000,years:"Semua tahun",variants:["Semua tipe"]},
+ {car:"Toyota Vellfire",price:5000000,years:"Semua tahun",variants:["Semua tipe"]},
+ {car:"Toyota Hilux Rangga",price:3300000,years:"Semua tahun",variants:["Semua tipe"]},
+ {car:"Honda Jazz",price:3500000,years:"Semua tahun",variants:["Semua tipe"]},
+ {car:"Honda Accord",price:3800000,years:"Semua tahun",variants:["Semua tipe"]},
+ {car:"Honda WR-V",price:3300000,years:"Semua tahun",variants:["Semua tipe"]}
+];
+const carEl=document.getElementById('car'),yearEl=document.getElementById('year'),variantEl=document.getElementById('variant');
+const money=n=>'Rp'+n.toLocaleString('id-ID');
+const names=[...new Set(rules.map(x=>x.car))].sort((a,b)=>a.localeCompare(b,'id'));
+if(carEl.options.length<=1){carEl.innerHTML='<option value="">Pilih mobil</option>'+names.map(n=>`<option value="${n}">${n}</option>`).join('');}
+function updateVariants(){
+ const selected=carEl.value;
+ const matching=rules.filter(r=>r.car===selected);
+ const variants=[...new Set(matching.flatMap(r=>r.variants||[]))];
+ variantEl.innerHTML='<option value="">Pilih jika tersedia</option>'+variants.map(v=>`<option>${v}</option>`).join('');
+ updatePrice();
+}
+function findRule(){
+ const selected=carEl.value, year=parseInt(yearEl.value,10), variant=variantEl.value;
+ let matches=rules.filter(r=>r.car===selected);
+ if(!matches.length)return null;
+ if(matches.some(r=>r.min||r.max)){
+  if(!year)return null;
+  matches=matches.filter(r=>(!r.min||year>=r.min)&&(!r.max||year<=r.max));
+ }
+ if(matches.length>1 && variant){
+  const exact=matches.find(r=>(r.variants||[]).includes(variant));
+  if(exact)return exact;
+ }
+ if(matches.length>1 && matches.some(r=>r.variants && !r.variants.includes("Semua tipe")))return null;
+ return matches.length===1?matches[0]:null;
+}
+function updatePrice(){
+ const r=findRule(),p=document.getElementById('price'),s=document.getElementById('priceStatus');
+ if(r){p.textContent=money(r.price);s.textContent=`Solar Gard Premium · Full Mobil · ${r.years}`;}
+ else {p.textContent='Belum tersedia';s.textContent='Pilih tahun dan/atau tipe kendaraan yang sesuai untuk melihat harga.';}
+ document.getElementById('quoteArea').classList.add('hidden');
+}
+carEl.addEventListener('change',updateVariants);yearEl.addEventListener('input',updatePrice);variantEl.addEventListener('change',updatePrice);
+let quote='';
+document.getElementById('makeQuote').addEventListener('click',()=>{
+ const r=findRule();
+ if(!r){alert('Pilih kendaraan, tahun, dan tipe yang sesuai. Harga untuk pilihan ini belum dapat ditentukan.');return;}
+ const customer=document.getElementById('customer').value.trim()||'Pelanggan';
+ const year=yearEl.value?`Tahun ${yearEl.value}`:r.years;
+ quote=`PENAWARAN KACA FILM\nKACA FILM PRO\n\nPelanggan: ${customer}\nKendaraan: ${carEl.value}\n${year}\nTipe: ${variantEl.value||'Sesuai pilihan kendaraan'}\nProduk: Solar Gard Premium\nPaket: Full Mobil\nHarga: ${money(r.price)}\n\nTerima kasih.`;
+ document.getElementById('quoteText').textContent=quote;
+ document.getElementById('quoteArea').classList.remove('hidden');
+});
+document.getElementById('copyQuote').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(quote);alert('Penawaran berhasil disalin.');}
+ catch(e){alert('Fitur salin tidak tersedia di browser ini. Silakan pilih dan salin teks penawaran.');}
+});
+document.getElementById('sendWA').addEventListener('click',()=>{
+ const phone=document.getElementById('phone').value.replace(/\D/g,'');
+ const url=phone?`https://wa.me/${phone}?text=${encodeURIComponent(quote)}`:`https://wa.me/?text=${encodeURIComponent(quote)}`;
+ window.open(url,'_blank');
+});
+</script>
+</body>
+</html>
